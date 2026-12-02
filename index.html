@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nome Confidencial · Offensive security research</title>
+<meta name="description" content="Nome Confidencial is a small offensive security team: penetration testing, baseband and cellular research, SDR and radio, hardware hacking and reverse engineering.">
+<meta property="og:title" content="Nome Confidencial · Offensive security research">
+<meta property="og:description" content="Pentests and deep security research on radios, chips, firmware and the software around them.">
+<meta property="og:image" content="assets/logo.png">
+<meta name="theme-color" content="#d4000f">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Nome Confidencial, home">
+      <img src="assets/logo.png" alt="" width="52" height="46">
+      <span>Nome Confidencial</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#engagements">Engagements</a>
+      <a href="#process">Process</a>
+      <a class="btn small" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="file-no"><span class="stamp-sm">Confidential</span> File NC-01 · Offensive security</p>
+        <h1>We break radios, chips and firmware before someone else does.</h1>
+        <p class="lede">A small team of security researchers. We run penetration tests and deep research on baseband and cellular stacks, SDR and wireless protocols, embedded hardware and closed-source binaries.</p>
+        <div class="cta-row">
+          <a class="btn" href="#contact">Start a confidential briefing</a>
+          <a class="btn ghost" href="#services">See what we test</a>
+        </div>
+      </div>
+      <div class="hero-stamp" aria-hidden="true">
+        <img src="assets/logo.png" alt="">
+      </div>
+    </div>
+
+    <figure class="waterfall" aria-label="Illustration of a radio spectrum waterfall with cellular, ISM and Bluetooth signals annotated">
+      <canvas id="wf"></canvas>
+      <div class="wf-labels" id="wfLabels"></div>
+      <figcaption class="wrap wf-caption">
+        <span>Spectrum, 700 MHz to 2.5 GHz</span>
+        <span class="muted">Illustration</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What we test</h2>
+        <p>Most firms stop at the network edge or the web app. We keep going into the parts usually treated as a black box: the modem, the radio link, the board, the binary.</p>
+      </div>
+
+      <ol class="cases">
+        <li class="case">
+          <div class="case-id">NC-B</div>
+          <div class="case-body">
+            <h3>Baseband and cellular</h3>
+            <p>Security research on cellular modems and the protocols they speak. We emulate and fuzz baseband firmware, audit over-the-air message parsing and test devices against rogue base stations in a shielded lab.</p>
+            <ul class="tags"><li>2G to 5G NR</li><li>NAS / RRC parsers</li><li>Firmware emulation</li><li>Fake BTS / eNB / gNB</li><li>SIM and eSIM</li></ul>
+          </div>
+        </li>
+        <li class="case">
+          <div class="case-id">NC-R</div>
+          <div class="case-body">
+            <h3>Radio and SDR</h3>
+            <p>We capture, demodulate and reverse unknown radio protocols, then test them for replay, injection, jamming resilience and weak crypto. From keyfobs and industrial telemetry to proprietary links on your own product.</p>
+            <ul class="tags"><li>Sub-GHz and ISM</li><li>BLE, Zigbee, LoRa</li><li>GNSS spoofing</li><li>Protocol reversing</li><li>GNU Radio tooling</li></ul>
+          </div>
+        </li>
+        <li class="case">
+          <div class="case-id">NC-H</div>
+          <div class="case-body">
+            <h3>Hardware hacking</h3>
+            <p>Board-level assessment of devices: debug interfaces, flash extraction, secure boot, side channels and fault injection. You get a clear view of what an attacker with physical access can do.</p>
+            <ul class="tags"><li>JTAG, SWD, UART</li><li>SPI / eMMC dumps</li><li>Secure boot bypass</li><li>Glitching</li><li>Tamper review</li></ul>
+          </div>
+        </li>
+        <li class="case">
+          <div class="case-id">NC-X</div>
+          <div class="case-body">
+            <h3>Reverse engineering</h3>
+            <p>Static and dynamic analysis of closed-source code: firmware images, mobile apps, drivers and desktop binaries. We find the vulnerabilities, document the internals and can build tooling around them.</p>
+            <ul class="tags"><li>ARM, MIPS, Hexagon, x86</li><li>RTOS and bare metal</li><li>Android and iOS</li><li>Fuzzing harnesses</li><li>Patch diffing</li></ul>
+          </div>
+        </li>
+        <li class="case">
+          <div class="case-id">NC-P</div>
+          <div class="case-body">
+            <h3>Penetration testing</h3>
+            <p>Manual, scoped tests of web applications, APIs, mobile apps and internal or external networks. Run by the same researchers, so the depth carries over to everyday targets.</p>
+            <ul class="tags"><li>Web and API</li><li>Mobile</li><li>Network</li><li>Cloud configuration</li><li>Retest included</li></ul>
+          </div>
+        </li>
+        <li class="case">
+          <div class="case-id">NC-E</div>
+          <div class="case-body">
+            <h3>Embedded and IoT products</h3>
+            <p>End-to-end assessment of a connected product: device, radio, companion app, cloud backend and update chain. Ideal before launch or a certification such as the EU Cyber Resilience Act.</p>
+            <ul class="tags"><li>Full-stack device review</li><li>OTA update security</li><li>Threat modelling</li><li>CRA and ETSI EN 303 645 readiness</li></ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ENGAGEMENTS -->
+  <section id="engagements" class="band ink">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Ways to work with us</h2>
+        <p>Pick the shape that fits the question you need answered. Every engagement starts with a free scoping call under NDA.</p>
+      </div>
+      <div class="eng-grid">
+        <article class="eng">
+          <h3>Assessment</h3>
+          <p class="eng-time">1 to 4 weeks</p>
+          <p>A fixed-scope test of one product, device or application, ending in a written report and a debrief call.</p>
+          <ul><li>Fixed price after scoping</li><li>Report with reproduction steps</li><li>Free retest of fixes</li></ul>
+        </article>
+        <article class="eng">
+          <h3>Research project</h3>
+          <p class="eng-time">1 to 6 months</p>
+          <p>Open-ended work on a hard target: a modem, a proprietary protocol, a chip family. Milestones agreed up front.</p>
+          <ul><li>Tooling and harnesses handed over</li><li>Regular findings reports</li><li>Coordinated disclosure support</li></ul>
+        </article>
+        <article class="eng">
+          <h3>Retainer</h3>
+          <p class="eng-time">Ongoing</p>
+          <p>A set number of researcher days per quarter for product teams that ship hardware or firmware regularly.</p>
+          <ul><li>Review each release before it ships</li><li>Direct line to the researchers</li><li>Help triaging incoming reports</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS + REPORT -->
+  <section id="process" class="band">
+    <div class="wrap process-grid">
+      <div>
+        <h2>How an engagement runs</h2>
+        <ol class="steps">
+          <li><b>Scoping call</b><span>We sign an NDA, learn what matters to you and agree targets, rules of engagement and dates.</span></li>
+          <li><b>Proposal</b><span>A fixed price, the names of the researchers who will do the work and what you will receive.</span></li>
+          <li><b>Testing</b><span>Manual work in our lab or on your infrastructure. Critical issues are reported the same day, not at the end.</span></li>
+          <li><b>Report and debrief</b><span>An executive summary, every finding with impact and reproduction steps, and a call with your engineers.</span></li>
+          <li><b>Retest</b><span>Once you have fixed the issues we verify them and issue an updated report.</span></li>
+        </ol>
+      </div>
+
+      <figure class="report" aria-label="Example of a finding as it appears in our reports">
+        <div class="paper">
+          <div class="paper-head">
+            <span>Finding 04 of 11</span>
+            <span class="sev">High</span>
+          </div>
+          <h3>Unauthenticated firmware update over BLE</h3>
+          <dl>
+            <dt>Target</dt><dd><span class="redact">Smart lock</span> model <span class="redact">LX-200</span></dd>
+            <dt>Component</dt><dd>Bluetooth LE DFU service</dd>
+            <dt>CVSS 3.1</dt><dd>8.8</dd>
+          </dl>
+          <p>The device accepts a new firmware image from any nearby phone without pairing. Images are checked with a CRC only, so an attacker within radio range can install modified firmware and open the lock.</p>
+          <p class="fix"><b>Fix:</b> sign images and verify the signature in the bootloader before flashing.</p>
+          <div class="paper-stamp" aria-hidden="true">Sample</div>
+        </div>
+        <figcaption class="muted">Sample finding, invented for illustration. Real reports are shared only with the client.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section class="band tint">
+    <div class="wrap">
+      <h2>What you can count on</h2>
+      <div class="rules">
+        <div><h3>Named researchers</h3><p>You know who is testing your product before we start, and that does not change without your approval.</p></div>
+        <div><h3>No subcontracting</h3><p>Every hour is done by our own team. Nothing is resold or passed to a crowd platform.</p></div>
+        <div><h3>Manual work first</h3><p>Scanners are a starting point. Findings come from people who read the code and probe the device.</p></div>
+        <div><h3>Your data stays yours</h3><p>Encrypted storage during the engagement and deletion afterwards on a date you agree.</p></div>
+        <div><h3>Responsible disclosure</h3><p>Third-party bugs we find are reported to the vendor in coordination with you.</p></div>
+        <div><h3>Plain reports</h3><p>Written for the engineer who fixes the bug and for the manager who has to prioritise it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="band contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Tell us what you need tested</h2>
+        <p>Describe the product or system, what you are worried about and when you need answers. We reply within two working days, and everything you send is treated as confidential.</p>
+        <dl class="contact-list">
+          <dt>Email</dt><dd><a href="mailto:contact@nomeconfidencial.com">contact@nomeconfidencial.com</a></dd>
+        </dl>
+      </div>
+      <form id="brief" class="brief" novalidate>
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" autocomplete="name" required>
+        <label for="f-org">Company</label>
+        <input id="f-org" name="org" autocomplete="organization">
+        <label for="f-area">Area</label>
+        <select id="f-area" name="area">
+          <option>Baseband and cellular</option>
+          <option>Radio and SDR</option>
+          <option>Hardware hacking</option>
+          <option>Reverse engineering</option>
+          <option>Penetration testing</option>
+          <option>Embedded and IoT product</option>
+          <option>Not sure yet</option>
+        </select>
+        <label for="f-msg">What should we look at?</label>
+        <textarea id="f-msg" name="msg" rows="5" required></textarea>
+        <button class="btn" type="submit">Open in your email app</button>
+        <p class="form-note muted" id="formNote">This form drafts an email to us. Nothing is sent from the website.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <img src="assets/logo.png" alt="Nome Confidencial logo" width="90" height="80">
+    <p>Nome Confidencial · Cyber security experts<br><span class="muted">Penetration testing and security research</span></p>
+    <p class="muted">© <span id="yr">2026</span> Nome Confidencial</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
