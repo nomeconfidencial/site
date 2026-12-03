@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Nome Confidencial · Investigação em segurança ofensiva</title>
+<meta name="description" content="A Nome Confidencial é uma pequena equipa de segurança ofensiva: testes de intrusão, investigação de vulnerabilidades e exploração, wireless e SDR, hardware hacking e engenharia inversa.">
+<link rel="canonical" href="https://www.nomeconfidencial.pt/pt/">
+<link rel="alternate" hreflang="pt" href="https://www.nomeconfidencial.pt/pt/">
+<link rel="alternate" hreflang="en" href="https://www.nomeconfidencial.pt/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nome Confidencial">
+<meta property="og:title" content="Nome Confidencial · Investigação em segurança ofensiva">
+<meta property="og:description" content="Investigação de segurança e testes de intrusão para rádios, chips e firmware.">
+<meta property="og:url" content="https://www.nomeconfidencial.pt/pt/">
+<meta property="og:image" content="https://www.nomeconfidencial.pt/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d4000f">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#top">Saltar para o conteúdo</a>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="Nome Confidencial, início">
+      <img src="../assets/logo-small.webp" alt="" width="52" height="46">
+      <span>Nome Confidencial</span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#services">Serviços</a><a href="#engagements">Modelos de trabalho</a><a href="#process">Processo</a><a class="btn small" href="#contact">Contacto</a>
+      <a class="lang" href="../" hreflang="en" lang="en" title="English">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="file-no"><span class="stamp-sm">Confidencial</span> Processo NC-01 · Segurança ofensiva</p>
+        <h1>Investigação de segurança para rádios, chips e firmware.</h1>
+        <p class="lede">A Nome Confidencial é uma pequena equipa de investigadores de segurança. Testamos protocolos sem fios, hardware embebido, veículos e software de código fechado, e explicamos o que encontramos em linguagem clara.</p>
+        <div class="cta-row">
+          <a class="btn" href="#contact">Entre em contacto</a>
+          <a class="btn ghost" href="#services">Ver o que testamos</a>
+        </div>
+      </div>
+      <div class="hero-stamp" aria-hidden="true">
+        <img src="../assets/logo.webp" alt="" width="380" height="338">
+      </div>
+    </div>
+
+    <figure class="waterfall" aria-label="Ilustração de um waterfall de espectro de rádio com sinais celulares, ISM e Bluetooth anotados">
+      <canvas id="wf" aria-hidden="true"></canvas>
+      <div class="wf-labels" id="wfLabels" aria-hidden="true"></div>
+      <ul class="wf-legend" id="wfLegend"></ul>
+      <figcaption class="wrap wf-caption">
+        <span>Espectro, 700 MHz a 2,5 GHz</span>
+        <div><span class="muted">Ilustração</span><button type="button" class="wf-pause" id="wfPause" data-pause="Pausar" data-play="Reproduzir" aria-pressed="false">Pausar</button></div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="services" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>O que testamos</h2>
+        <p>Além de aplicações web e redes, trabalhamos nas partes normalmente tratadas como caixa negra: o firmware, a ligação rádio, a placa, o binário.</p>
+      </div>
+      <ol class="cases">
+        <li class="case">
+          <div class="case-id">NC-P</div>
+          <div class="case-body">
+            <h3>Testes de intrusão</h3>
+            <p>Testes manuais e delimitados a aplicações web, APIs, apps móveis (iOS e Android), thick clients e redes internas ou externas.</p>
+            <ul class="tags"><li>Web e API</li><li>iOS e Android</li><li>Thick clients</li><li>Rede</li><li>Configuração cloud</li></ul>
+          </div>
+        </li>
+        <li class="case">
+          <div class="case-id">NC-E</div>
+          <div class="case-body">
+            <h3>Produtos embebidos e IoT</h3>
+            <p>Avaliação ponta a ponta de um produto ligado: dispositivo, rádio, app, backend na cloud e cadeia de atualização. Útil antes de um lançamento ou de uma certificação de segurança.</p>
+            <ul class="tags"><li>Revisão completa do dispositivo</li><li>Segurança de atualizações OTA</li><li>Modelação de ameaças</li></ul>
+          </div>
+        </li>
+        <li class="case">
+          <div class="case-id">NC-X</div>
+          <div class="case-body">
+            <h3>Engenharia inversa</h3>
+            <p>Análise estática e dinâmica de código fechado: imagens de firmware, apps móveis, drivers e binários de desktop. Encontramos vulnerabilidades, documentamos o funcionamento interno e podemos criar ferramentas à volta delas.</p>
+            <ul class="tags"><li>ARM, MIPS, Hexagon, x86</li><li>RTOS e bare metal</li><li>Android e iOS</li><li>Harnesses de fuzzing</li><li>Patch diffing</li></ul>
+          </div>
+        </li>
+        <li class="case">
+          <div class="case-id">NC-H</div>
+          <div class="case-body">
+            <h3>Hardware hacking</h3>
+            <p>Avaliação ao nível da placa: interfaces de debug, extração de flash, secure boot, canais laterais e fault injection. Fica com uma visão clara do que um atacante com acesso físico consegue fazer.</p>
+            <ul class="tags"><li>JTAG, SWD, UART</li><li>Dumps SPI / eMMC</li><li>Bypass de secure boot</li><li>Glitching</li><li>Análise anti-tamper</li></ul>
+          </div>
+        </li>
+        <li class="case">
+          <div class="case-id">NC-R</div>
+          <div class="case-body">
+            <h3>Wireless e SDR</h3>
+            <p>Capturamos, demodulamos e fazemos engenharia inversa de protocolos wireless, standard ou personalizados, e testamos replay, injeção, resistência a interferência e criptografia fraca. De comandos de portão e telemetria industrial a ligações proprietárias do seu produto.</p>
+            <ul class="tags"><li>Bluetooth e BLE</li><li>Zigbee e Thread</li><li>LoRa e sub-GHz</li><li>Wi-Fi</li><li>Protocolos personalizados</li><li>Ferramentas GNU Radio</li></ul>
+          </div>
+        </li>
+        <li class="case">
+          <div class="case-id">NC-B</div>
+          <div class="case-body">
+            <h3>Investigação de vulnerabilidades e exploração</h3>
+            <p>Investigação ofensiva em sistemas ligados complexos: automóveis, drones, telemóveis, modems e outros dispositivos. Analisamos e fazemos fuzzing a firmware e pilhas de protocolos, auditamos o processamento de mensagens e construímos exploits funcionais e provas de conceito.</p>
+            <ul class="tags"><li>Automóveis e drones</li><li>Redes móveis e baseband</li><li>Emulação de firmware</li><li>Fuzzing</li><li>Desenvolvimento de exploits</li><li>Alvos personalizados</li></ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="engagements" class="band ink">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Modelos de trabalho</h2>
+        <p>Escolha o formato que melhor responde à pergunta que precisa de ver respondida. Todos os projetos começam com uma reunião de âmbito.</p>
+      </div>
+      <div class="eng-grid">
+        <article class="eng">
+          <h3>Avaliação</h3>
+          <p class="eng-time">Tipicamente 1 a 4 semanas</p>
+          <p>Um teste de âmbito fechado a um produto, dispositivo ou aplicação, com relatório escrito e reunião de apresentação.</p>
+          <ul><li>Âmbito acordado à partida</li><li>Relatório com passos de reprodução</li><li>Reunião com as suas equipas técnicas</li></ul>
+        </article>
+        <article class="eng">
+          <h3>Projeto de investigação</h3>
+          <p class="eng-time">1 a 6 meses</p>
+          <p>Trabalho aberto sobre um alvo difícil: um veículo, um protocolo proprietário, uma família de chips. Marcos acordados à partida.</p>
+          <ul><li>Ferramentas e resultados entregues</li><li>Relatórios de progresso regulares</li><li>Resultados documentados ao longo do trabalho</li></ul>
+        </article>
+        <article class="eng">
+          <h3>Avença</h3>
+          <p class="eng-time">Contínuo</p>
+          <p>Dias de investigação reservados por trimestre para equipas que lançam hardware ou firmware com regularidade.</p>
+          <ul><li>Dias reservados em cada trimestre</li><li>Revisões alinhadas com os seus lançamentos</li><li>Um ponto de contacto constante</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="band">
+    <div class="wrap process-grid">
+      <div>
+        <h2>Como decorre um projeto</h2>
+        <ol class="steps">
+          <li><b>Reunião de âmbito</b><span>Percebemos o que é importante para si e acordamos alvos, regras e datas.</span></li>
+          <li><b>Proposta</b><span>Uma proposta escrita com âmbito, preço e prazos.</span></li>
+          <li><b>Testes</b><span>Trabalho manual no nosso laboratório ou na sua infraestrutura.</span></li>
+          <li><b>Relatório e apresentação</b><span>Um resumo executivo, cada vulnerabilidade com impacto e passos de reprodução, e uma reunião com os seus engenheiros.</span></li>
+        </ol>
+      </div>
+
+      <figure class="report" aria-label="Exemplo de uma vulnerabilidade tal como surge nos nossos relatórios">
+        <div class="paper">
+          <div class="paper-head">
+            <span>Vulnerabilidade 04 de 11</span>
+            <span class="sev">Alta</span>
+          </div>
+          <h3>Atualização de firmware sem autenticação via BLE</h3>
+          <dl><dt>Alvo</dt><dd><span class="redact">Fechadura inteligente</span> modelo <span class="redact">LX-200</span></dd><dt>Componente</dt><dd>Serviço DFU Bluetooth LE</dd><dt>CVSS 3.1</dt><dd>8.8</dd></dl>
+          <p>O dispositivo aceita uma nova imagem de firmware de qualquer telemóvel próximo, sem emparelhamento. As imagens são verificadas apenas com CRC, pelo que um atacante dentro do alcance rádio pode instalar firmware modificado e abrir a fechadura.</p>
+          <p class="fix"><b>Correção:</b> assinar as imagens e verificar a assinatura no bootloader antes de gravar.</p>
+          <div class="paper-stamp" aria-hidden="true">Exemplo</div>
+        </div>
+        <figcaption class="muted">Exemplo inventado para ilustração. Os relatórios reais são partilhados apenas com o cliente.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band tint slim">
+    <div class="wrap">
+      <h2>Como trabalhamos</h2>
+      <div class="rules">
+        <div><h3>Trabalho manual primeiro</h3><p>Os scanners são um ponto de partida. As conclusões vêm de pessoas que leem o código e testam o dispositivo.</p></div>
+        <div><h3>Relatórios claros</h3><p>Escritos para o engenheiro que corrige o problema e para o gestor que tem de o priorizar.</p></div>
+        <div><h3>Âmbito acordado</h3><p>Alvos, regras e datas são definidos consigo antes de começarmos os testes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="band contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Diga-nos o que precisa de testar</h2>
+        <p>Escreva-nos a descrever o produto ou sistema, o que o preocupa e quando precisa de respostas. Tudo o que enviar é tratado como confidencial.</p>
+        <div class="email-box" id="emailBox">
+          <button type="button" class="btn reveal" id="emailReveal">Mostrar endereço de email</button>
+          <div class="email-out">
+            <a id="emailLink" href="#top"></a>
+            <button type="button" class="btn ghost" id="emailCopy" data-label="Copiar" data-done="Copiado">Copiar</button>
+          </div>
+          <noscript><p class="muted">Ative o JavaScript para ver o nosso email, ou escreva para sales (at) nomeconfidencial (dot) pt.</p></noscript>
+        </div>
+        <div class="pgp">
+          <p>Prefere cifrar? Use a nossa chave PGP. <a href="../sales.asc" download>Descarregar chave (sales.asc)</a></p>
+          <code>Impressão digital: 047A 5C8B F7B2 C41C 4921  9CAF 147A 717A EDC3 6C7D</code>
+        </div>
+      </div>
+      <aside class="contact-side">
+        <h3>O que ajuda incluir</h3>
+        <ul><li>O produto ou sistema a testar</li><li>O que mais o preocupa</li><li>Prazos ou datas de lançamento</li><li>Restrições, como acesso ou equipamento</li></ul>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <img src="../assets/logo-small.webp" alt="Logótipo da Nome Confidencial" width="90" height="80">
+    <p>Nome Confidencial · Especialistas em cibersegurança<br><span class="muted">Testes de intrusão e investigação em segurança</span></p>
+    <p class="foot-links"><a href="privacidade.html">Privacidade</a><a href="../" hreflang="en">English</a></p>
+    <p class="muted">© <span id="yr">2026</span> Nome Confidencial</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+</body>
+</html>

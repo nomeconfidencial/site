@@ -5,22 +5,37 @@
   const labels = document.getElementById('wfLabels');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const pt = document.documentElement.lang === 'pt';
   const TAGS = [
     { f: 806, name: 'LTE B20', sub: '791–821 MHz' },
     { f: 868, name: 'ISM / LoRa', sub: '868 MHz' },
-    { f: 947, name: 'GSM 900', sub: 'BCCH carriers' },
+    { f: 947, name: 'GSM 900', sub: pt ? 'portadoras BCCH' : 'BCCH carriers' },
     { f: 1575.42, name: 'GPS L1', sub: '1575.42 MHz' },
     { f: 1842, name: 'LTE B3', sub: '1805–1880 MHz' },
     { f: 2140, name: 'UMTS / LTE B1', sub: '2110–2170 MHz' },
     { f: 2441, name: 'Wi-Fi + BLE', sub: '2.4 GHz ISM' }
   ];
 
+  const legend = document.getElementById('wfLegend');
+
   // labels start at their frequency (or end at it near the right edge) and stagger in three rows
-  labels.innerHTML = TAGS.map((t, i) => {
+  TAGS.forEach((t, i) => {
     const pct = (t.f - F0) / (F1 - F0) * 100;
-    const side = pct > 75 ? 'r' : 'l';
-    return `<span class="wf-tag ${side}" style="left:${pct.toFixed(2)}%;top:${14 + (i % 3) * 54}px">${t.name}<small>${t.sub}</small></span>`;
-  }).join('');
+    const el = document.createElement('span');
+    el.className = 'wf-tag ' + (pct > 75 ? 'r' : 'l');
+    el.style.left = pct.toFixed(2) + '%';
+    el.style.top = (14 + (i % 3) * 54) + 'px';
+    el.append(t.name);
+    const small = document.createElement('small');
+    small.textContent = t.sub;
+    el.append(small);
+    labels.append(el);
+    if (legend) {
+      const li = document.createElement('li');
+      li.textContent = t.name + ' · ' + t.sub;
+      legend.append(li);
+    }
+  });
 
   // seeded random so the picture is the same on every load
   let seed = 1337;
@@ -100,37 +115,41 @@
   });
   ro.observe(canvas);
 
-  if (!reduce) {
-    const io = new IntersectionObserver(([e]) => {
-      clearInterval(timer);
-      if (e.isIntersecting) timer = setInterval(tick, 50);
+  // animation runs only while visible and not paused; stays still under reduced motion
+  const pauseBtn = document.getElementById('wfPause');
+  let visible = false, paused = reduce;
+  const sync = () => {
+    clearInterval(timer);
+    if (visible && !paused) timer = setInterval(tick, 50);
+    if (pauseBtn) {
+      pauseBtn.textContent = paused ? pauseBtn.dataset.play : pauseBtn.dataset.pause;
+      pauseBtn.setAttribute('aria-pressed', paused);
+    }
+  };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(canvas);
+  if (pauseBtn) pauseBtn.addEventListener('click', () => { paused = !paused; sync(); });
+  sync();
+
+  // ---------- Email: assembled on click so scrapers do not find it in the HTML ----------
+  const box = document.getElementById('emailBox');
+  if (box) {
+    const addr = atob(['c2FsZXNAbm9tZWNv', 'bmZpZGVuY2lhbC5wdA=='].join(''));
+    const link = document.getElementById('emailLink');
+    const copy = document.getElementById('emailCopy');
+    document.getElementById('emailReveal').addEventListener('click', () => {
+      link.href = 'mailto:' + addr;
+      link.textContent = addr;
+      box.classList.add('shown');
+      link.focus();
     });
-    io.observe(canvas);
+    copy.addEventListener('click', async () => {
+      const done = copy.dataset.done, label = copy.dataset.label;
+      try { await navigator.clipboard.writeText(addr); copy.textContent = done; }
+      catch { const r = document.createRange(); r.selectNodeContents(link); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); copy.textContent = done; }
+      setTimeout(() => { copy.textContent = label; }, 2000);
+    });
   }
 
-  // ---------- Contact form: drafts an email, sends nothing itself ----------
-  const form = document.getElementById('brief');
-  const note = document.getElementById('formNote');
-  const TO = 'contact@nomeconfidencial.com';
-
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const name = form.elements.name, msg = form.elements.msg;
-    let ok = true;
-    for (const el of [name, msg]) {
-      const bad = !el.value.trim();
-      el.classList.toggle('invalid', bad);
-      el.setAttribute('aria-invalid', bad);
-      if (bad) ok = false;
-    }
-    if (!ok) { note.textContent = 'Please add your name and a short description.'; return; }
-    const org = form.elements.org.value.trim();
-    const area = form.elements.area.value;
-    const subject = `Briefing request: ${area}${org ? ' / ' + org : ''}`;
-    const body = `Name: ${name.value.trim()}\nCompany: ${org || '-'}\nArea: ${area}\n\n${msg.value.trim()}`;
-    window.location.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    note.textContent = `Your email app should now open with this message. If it did not, write to ${TO}.`;
-  });
-
-  document.getElementById('yr').textContent = new Date().getFullYear();
+  const yr = document.getElementById('yr');
+  if (yr) yr.textContent = new Date().getFullYear();
 }
